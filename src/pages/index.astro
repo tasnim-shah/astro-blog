@@ -14,7 +14,7 @@ const posts = (await getCollection('posts')).sort(
     {
       posts.map((post) => (
         <li>
-          <a href={`/post/${post.id.replace(/\.mdx$/, '')}/`}>
+          <a href={`${import.meta.env.BASE_URL}/post/${post.id.replace(/\.mdx$/, '')}/`}>
             {post.data.title}
           </a>
           <span class="meta">

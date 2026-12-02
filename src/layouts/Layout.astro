@@ -22,7 +22,7 @@ const { title, description, canonical, image } = Astro.props;
   </head>
   <body>
     <header class="site-header">
-      <a href="/">Be A Cleaner</a>
+      <a href={`${import.meta.env.BASE_URL}/`}>Be A Cleaner</a>
       <span>Clean Home &amp; Outside</span>
     </header>
     <main>
