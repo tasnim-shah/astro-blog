@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime(),
+);
+---
+
+<Layout title="Be A Cleaner — Clean Home & Outside">
+  <h1>Latest guides</h1>
+  <p>{posts.length} articles — reviews and cleaning guides.</p>
+  <ul class="list">
+    {
+      posts.map((post) => (
+        <li>
+          <a href={`/post/${post.id.replace(/\.mdx$/, '')}/`}>
+            {post.data.title}
+          </a>
+          <span class="meta">
+            {post.data.category} ·{' '}
+            {post.data.publishDate.toISOString().slice(0, 10)}
+          </span>
+          <p>{post.data.excerpt}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Layout>
+
+<style>
+  .list {
+    list-style: none;
+    padding: 0;
+  }
+  .list li {
+    border-bottom: 1px solid #e5e0d5;
+    padding: 1rem 0;
+  }
+  .list a {
+    color: #1d4d2b;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+  }
+  .meta {
+    color: #888;
+    font-size: 0.85rem;
+    margin-left: 0.6rem;
+  }
+  .list p {
+    margin: 0.3rem 0 0;
+    color: #555;
+  }
+</style>

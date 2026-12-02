@@ -1,0 +1,129 @@
+---
+// TopPicks — renders the "Our Top Picks" card grid used by the .mdx posts.
+// Props match the posts exactly: id, tagline, title, subtitle, items[]
+// (each item: category, title, description, link, image, color).
+interface Item {
+  category: string;
+  title: string;
+  description: string;
+  link: string;
+  image: string;
+  color?: string;
+}
+interface Props {
+  id?: string;
+  tagline?: string;
+  title: string;
+  subtitle?: string;
+  items: Item[];
+}
+const { id = 'top-picks', tagline, title, subtitle, items } = Astro.props;
+---
+
+<section id={id} class="top-picks">
+  {tagline && <p class="tagline">{tagline}</p>}
+  <h2>{title}</h2>
+  {subtitle && <p class="subtitle">{subtitle}</p>}
+  <div class="grid">
+    {
+      items.map((item) => (
+        <article class="card">
+          {item.image && (
+            <a href={item.link} target="_blank" rel="nofollow sponsored noopener">
+              <img src={item.image} alt={item.title} loading="lazy" />
+            </a>
+          )}
+          <div class="body">
+            <span class="category">{item.category}</span>
+            <h3>
+              <a href={item.link} target="_blank" rel="nofollow sponsored noopener">
+                {item.title}
+              </a>
+            </h3>
+            <p>{item.description}</p>
+            <a
+              class="cta"
+              href={item.link}
+              target="_blank"
+              rel="nofollow sponsored noopener"
+            >
+              Check Price on Amazon
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .top-picks {
+    margin: 2.5rem 0;
+  }
+  .tagline {
+    color: #b8860b;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.25rem;
+  }
+  .top-picks h2 {
+    color: #1d4d2b;
+    margin: 0 0 0.5rem;
+  }
+  .subtitle {
+    color: #555;
+    margin: 0 0 1.5rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+  .card {
+    border: 1px solid #e5e0d5;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+  .body {
+    padding: 1rem 1.1rem 1.2rem;
+  }
+  .category {
+    display: inline-block;
+    background: #eef4ec;
+    color: #1d4d2b;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    margin-bottom: 0.6rem;
+  }
+  .body h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+  }
+  .body h3 a {
+    color: #1d4d2b;
+    text-decoration: none;
+  }
+  .body p {
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .cta {
+    display: inline-block;
+    margin-top: 0.75rem;
+    background: #1d4d2b;
+    color: #fff;
+    padding: 0.55rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+</style>

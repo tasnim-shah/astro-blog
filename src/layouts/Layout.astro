@@ -1,0 +1,91 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  image?: string;
+}
+const { title, description, canonical, image } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | Be A Cleaner</title>
+    {description && <meta name="description" content={description} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {image && <meta property="og:image" content={image} />}
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="/">Be A Cleaner</a>
+      <span>Clean Home &amp; Outside</span>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>
+        © Be A Cleaner — As an Amazon Associate, we earn from qualifying
+        purchases.
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  :root {
+    --green: #1d4d2b;
+    --gold: #b8860b;
+    --ivory: #fffdf8;
+  }
+  body {
+    margin: 0;
+    font-family:
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      sans-serif;
+    background: var(--ivory);
+    color: #222;
+    line-height: 1.65;
+  }
+  .site-header {
+    background: var(--green);
+    color: #fff;
+    padding: 1rem 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+  }
+  .site-header a {
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.25rem;
+    text-decoration: none;
+  }
+  .site-header span {
+    opacity: 0.85;
+    font-size: 0.9rem;
+  }
+  main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 3rem;
+  }
+  main img {
+    max-width: 100%;
+    height: auto;
+  }
+  .site-footer {
+    border-top: 1px solid #e5e0d5;
+    padding: 1.5rem;
+    text-align: center;
+    color: #666;
+    font-size: 0.9rem;
+  }
+</style>

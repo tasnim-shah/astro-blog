@@ -1,0 +1,214 @@
+---
+// AmazonProducts — renders one full product review card used by the .mdx posts.
+// Props match the posts exactly: cardNumber, title, subtitle, image, amazonLink,
+// description, whySelected, userExperience, features[], pros[], cons[],
+// specs[{ label, value }].
+interface Spec {
+  label: string;
+  value: string;
+}
+interface Props {
+  cardNumber?: number;
+  title: string;
+  subtitle?: string;
+  image: string;
+  amazonLink: string;
+  description?: string;
+  whySelected?: string;
+  userExperience?: string;
+  features?: string[];
+  pros?: string[];
+  cons?: string[];
+  specs?: Spec[];
+}
+const {
+  cardNumber,
+  title,
+  subtitle,
+  image,
+  amazonLink,
+  description,
+  whySelected,
+  userExperience,
+  features = [],
+  pros = [],
+  cons = [],
+  specs = [],
+} = Astro.props;
+---
+
+<article class="product-card">
+  <header>
+    {cardNumber && <span class="num">#{cardNumber}</span>}
+    <div>
+      <h3>{title}</h3>
+      {subtitle && <p class="subtitle">{subtitle}</p>}
+    </div>
+  </header>
+  <div class="main">
+    <a href={amazonLink} target="_blank" rel="nofollow sponsored noopener">
+      <img src={image} alt={title} loading="lazy" />
+    </a>
+    <div>
+      {description && <p>{description}</p>}
+      <a
+        class="cta"
+        href={amazonLink}
+        target="_blank"
+        rel="nofollow sponsored noopener"
+      >
+        Check Price on Amazon
+      </a>
+    </div>
+  </div>
+  {whySelected && (
+    <section>
+      <h4>Why we selected it</h4>
+      <p>{whySelected}</p>
+    </section>
+  )}
+  {userExperience && (
+    <section>
+      <h4>User experience</h4>
+      <p>{userExperience}</p>
+    </section>
+  )}
+  {features.length > 0 && (
+    <section>
+      <h4>Key features</h4>
+      <ul>
+        {features.map((f) => (
+          <li>{f}</li>
+        ))}
+      </ul>
+    </section>
+  )}
+  {
+    (pros.length > 0 || cons.length > 0) && (
+      <section class="pros-cons">
+        {pros.length > 0 && (
+          <div>
+            <h4>Pros</h4>
+            <ul>
+              {pros.map((p) => (
+                <li>{p}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {cons.length > 0 && (
+          <div>
+            <h4>Cons</h4>
+            <ul>
+              {cons.map((c) => (
+                <li>{c}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+    )
+  }
+  {specs.length > 0 && (
+    <section>
+      <h4>Specifications</h4>
+      <dl>
+        {specs.map((s) => (
+          <>
+            <dt>{s.label}</dt>
+            <dd>{s.value}</dd>
+          </>
+        ))}
+      </dl>
+    </section>
+  )}
+</article>
+
+<style>
+  .product-card {
+    border: 1px solid #e5e0d5;
+    border-radius: 14px;
+    padding: 1.4rem;
+    margin: 2rem 0;
+    background: #fffdf8;
+  }
+  header {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+  .num {
+    background: #1d4d2b;
+    color: #fff;
+    font-weight: 800;
+    border-radius: 999px;
+    padding: 0.3rem 0.7rem;
+    flex-shrink: 0;
+  }
+  header h3 {
+    margin: 0;
+    color: #1d4d2b;
+  }
+  .subtitle {
+    color: #b8860b;
+    font-weight: 600;
+    margin: 0.2rem 0 0;
+  }
+  .main {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 1.2rem;
+    align-items: start;
+  }
+  @media (max-width: 640px) {
+    .main {
+      grid-template-columns: 1fr;
+    }
+  }
+  .main img {
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+  }
+  .cta {
+    display: inline-block;
+    margin-top: 0.8rem;
+    background: #1d4d2b;
+    color: #fff;
+    padding: 0.6rem 1.1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  section {
+    margin-top: 1.2rem;
+  }
+  h4 {
+    color: #1d4d2b;
+    margin: 0 0 0.4rem;
+  }
+  .pros-cons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 640px) {
+    .pros-cons {
+      grid-template-columns: 1fr;
+    }
+  }
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 1rem;
+    margin: 0;
+  }
+  dt {
+    font-weight: 700;
+    color: #333;
+  }
+  dd {
+    margin: 0;
+  }
+</style>
